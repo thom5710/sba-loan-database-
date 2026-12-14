@@ -1,0 +1,40 @@
+name: sba_loans
+version: "1.0.0"
+config-version: 2
+profile: sba_loans
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+
+vars:
+  raw_glob: "../data/raw/sba_foia_*.parquet"
+  manifest_path: "../data/raw/manifest.json"
+  star_start_fy: 2000        # star layer starts here; older NAICS coverage is too thin
+
+models:
+  sba_loans:
+    staging:
+      +schema: staging
+      +materialized: table   # tables, so the .duckdb file works without the raw parquet path
+    operational:
+      +schema: operational
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  sba_loans:
+    +schema: reference
+    ref_county_fips:
+      +column_types: {county_fips: varchar, state_abbr: varchar}
+    ref_county_alias:
+      +column_types: {county_fips: varchar}
+    ref_naics_2022:
+      +column_types: {naics_code: varchar}
+
+flags:
+  send_anonymous_usage_stats: false

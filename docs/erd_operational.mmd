@@ -1,0 +1,78 @@
+erDiagram
+    op_loan ||--|| op_loan_outcome : "has current"
+    op_program ||--o{ op_loan : "delivered under"
+    op_business_profile ||--o{ op_loan : "describes borrower of"
+    op_location ||--o{ op_loan : "located at"
+    op_naics |o--o{ op_business_profile : "classifies"
+    op_county |o--o{ op_location : "is in"
+    op_loan_status ||--o{ op_loan_outcome : "codes"
+
+    op_loan {
+        varchar loan_key PK
+        varchar program_id FK
+        varchar business_profile_id FK
+        varchar location_id FK
+        date approval_date
+        int approval_fy
+        double gross_approval
+        double sba_guaranteed_approval
+        double third_party_dollars
+        int term_months
+        double initial_interest_rate
+        varchar rate_type
+        bool is_revolver
+        bool has_collateral
+        int jobs_supported
+    }
+    op_loan_outcome {
+        varchar loan_key PK
+        date as_of_date
+        varchar status_code FK
+        date first_disbursement_date
+        date paid_in_full_date
+        date charge_off_date
+        double gross_charge_off_amount
+        bool sold_secondary_market
+    }
+    op_program {
+        varchar program_id PK
+        varchar program
+        varchar processing_method
+    }
+    op_business_profile {
+        varchar business_profile_id PK
+        varchar business_type
+        varchar business_age_raw
+        varchar naics_code FK
+        varchar franchise_code
+        varchar franchise_name
+    }
+    op_location {
+        varchar location_id PK
+        varchar borrower_zip5
+        varchar borrower_city
+        varchar borrower_state
+        varchar project_county_raw
+        varchar project_state
+        varchar county_fips FK
+        varchar congressional_district
+        varchar sba_district_office
+    }
+    op_naics {
+        varchar naics_code PK
+        varchar naics_title
+        bool in_naics_2022
+        varchar sector_code
+    }
+    op_county {
+        varchar county_fips PK
+        varchar state_abbr
+        varchar county_name
+    }
+    op_loan_status {
+        varchar status_code PK
+        varchar status_label
+        varchar outcome_group
+        bool is_disbursed
+        bool is_resolved
+    }

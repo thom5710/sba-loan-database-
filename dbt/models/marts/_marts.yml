@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: fct_loan
+    description: "Star schema fact. Grain: one loan approved FY2000 or later."
+    columns:
+      - name: loan_key
+        tests: [unique, not_null]
+      - name: approval_date_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: outcome_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: geography_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_geography'), field: geography_key}
+      - name: industry_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_industry'), field: industry_key}
+      - name: business_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_business'), field: business_key}
+      - name: program_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_program'), field: program_key}
+      - name: status_code
+        tests:
+          - relationships: {to: ref('dim_loan_status'), field: status_code}
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: dim_geography
+    columns:
+      - name: geography_key
+        tests: [unique, not_null]
+  - name: dim_industry
+    columns:
+      - name: industry_key
+        tests: [unique, not_null]
+  - name: dim_business
+    columns:
+      - name: business_key
+        tests: [unique, not_null]
+  - name: dim_program
+    columns:
+      - name: program_key
+        tests: [unique, not_null]
+
+  - name: mart_loan_model_base
+    description: >
+      Starting table for the SBA default model (sba-default-risk repo). Disbursed loans approved FY2000+, approval-time
+      fields only (term_months is excluded because it leaks the label for 7(a)), plus label_charged_off (null while the loan is open) and
+      months_observed for choosing cohorts that have had time to resolve.
+    columns:
+      - name: loan_key
+        tests: [unique, not_null]
+      - name: label_charged_off
+        description: "true = charged off, false = paid in full, null = still open or closed for another reason."

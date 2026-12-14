@@ -1,0 +1,10 @@
+state_abbr,sba_county_name,county_fips,county_name,note
+CT,CAPITOL,09110,Capitol Planning Region,CT replaced counties with 9 planning regions in 2022; SBA uses them for recent loans
+CT,GREATER BRIDGEPORT,09120,Greater Bridgeport Planning Region,
+CT,LOWER CT RIVER VLY,09130,Lower Connecticut River Valley Planning Region,
+CT,NAUGATUCK VLY,09140,Naugatuck Valley Planning Region,
+CT,NORTHEASTERN CT,09150,Northeastern Connecticut Planning Region,
+CT,NW HILLS,09160,Northwest Hills Planning Region,
+CT,SOUTH CENTRAL CT,09170,South Central Connecticut Planning Region,
+CT,SOUTHEASTERN CT,09180,Southeastern Connecticut Planning Region,
+CT,WESTERN CT,09190,Western Connecticut Planning Region,

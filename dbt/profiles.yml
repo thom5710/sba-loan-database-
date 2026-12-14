@@ -1,0 +1,8 @@
+# DuckDB is a single file, so there is no server or login. Run dbt from this folder.
+sba_loans:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/sba_loans.duckdb
+      threads: 4

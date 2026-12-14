@@ -1,0 +1,65 @@
+erDiagram
+    dim_date ||--o{ fct_loan : "approval date"
+    dim_date |o--o{ fct_loan : "outcome date"
+    dim_geography ||--o{ fct_loan : ""
+    dim_industry ||--o{ fct_loan : ""
+    dim_business ||--o{ fct_loan : ""
+    dim_program ||--o{ fct_loan : ""
+    dim_loan_status |o--o{ fct_loan : ""
+
+    fct_loan {
+        varchar loan_key PK
+        int approval_date_key FK
+        int outcome_date_key FK
+        varchar geography_key FK
+        varchar industry_key FK
+        varchar business_key FK
+        varchar program_key FK
+        varchar status_code FK
+        double gross_approval
+        double sba_guaranteed_approval
+        double guarantee_share
+        int term_months
+        int jobs_supported
+        bool is_charged_off
+        bool is_paid_in_full
+        double gross_charge_off_amount
+        int months_to_outcome
+    }
+    dim_date {
+        int date_key PK
+        date date_day
+        int fiscal_year
+        int fiscal_quarter
+        int decade
+    }
+    dim_geography {
+        varchar geography_key PK
+        varchar borrower_zip5
+        varchar county_fips
+        varchar project_state
+        varchar census_region
+        varchar census_division
+    }
+    dim_industry {
+        varchar industry_key PK
+        varchar naics_title
+        varchar subsector_title
+        varchar sector_title
+    }
+    dim_business {
+        varchar business_key PK
+        varchar business_type
+        varchar business_stage
+        bool is_franchise
+    }
+    dim_program {
+        varchar program_key PK
+        varchar program
+        varchar processing_method
+    }
+    dim_loan_status {
+        varchar status_code PK
+        varchar status_label
+        bool is_resolved
+    }

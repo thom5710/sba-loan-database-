@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: op_loan
+    description: "One row per loan. Facts fixed at approval. The default model draws features from here (except term_months, which leaks the outcome for 7(a))."
+    columns:
+      - name: loan_key
+        description: "sha256 (first 16 hex) of program, approval date, amount, borrower name, street, ZIP and term. Built in the pull script; the name and street are never stored."
+        tests: [unique, not_null]
+      - name: program_id
+        tests:
+          - not_null
+          - relationships: {to: ref('op_program'), field: program_id}
+      - name: business_profile_id
+        tests:
+          - not_null
+          - relationships: {to: ref('op_business_profile'), field: business_profile_id}
+      - name: location_id
+        tests:
+          - not_null
+          - relationships: {to: ref('op_location'), field: location_id}
+      - name: approval_date
+        tests: [not_null]
+      - name: gross_approval
+        tests: [not_null]
+
+  - name: op_loan_outcome
+    description: "One row per loan. Status as of the file date; replaced every quarter. Never use as a model feature."
+    columns:
+      - name: loan_key
+        tests:
+          - unique
+          - not_null
+          - relationships: {to: ref('op_loan'), field: loan_key}
+      - name: status_code
+        description: "Mapped from the raw status through seeds/ref_loan_status.csv. Null would mean SBA added a code we haven't mapped."
+        tests:
+          - not_null
+          - relationships: {to: ref('op_loan_status'), field: status_code}
+
+  - name: op_program
+    columns:
+      - name: program_id
+        tests: [unique, not_null]
+      - name: program
+        tests:
+          - accepted_values: {values: ['7(a)', '504']}
+
+  - name: op_business_profile
+    columns:
+      - name: business_profile_id
+        tests: [unique, not_null]
+      - name: naics_code
+        tests:
+          - relationships: {to: ref('op_naics'), field: naics_code}
+
+  - name: op_location
+    columns:
+      - name: location_id
+        tests: [unique, not_null]
+      - name: county_fips
+        description: "Null where SBA's county name didn't match a Census county. Match rate is reported in the README."
+        tests:
+          - relationships: {to: ref('op_county'), field: county_fips}
+
+  - name: op_naics
+    columns:
+      - name: naics_code
+        tests: [unique, not_null]
+
+  - name: op_county
+    columns:
+      - name: county_fips
+        tests: [unique, not_null]
+
+  - name: op_loan_status
+    columns:
+      - name: status_code
+        tests: [unique, not_null]

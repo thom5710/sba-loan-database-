@@ -1,0 +1,11 @@
+business_age_raw,business_stage,is_new_business,note
+"Startup, Loan Funds will Open Business",Startup,true,
+"New, Less than 1 Year old",New (under 2 years),true,
+"New Business or 2 years or less",New (under 2 years),true,
+"Less than 3 years old but at least 2",Existing (2+ years),false,
+"Less than 4 years old but at least 3",Existing (2+ years),false,Suspiciously common in pre-2010 files; likely a default value. See README limitations
+"Less than 5 years old but at least 4",Existing (2+ years),false,
+"Existing, 5 or more years",Existing (2+ years),false,
+"Existing or more than 2 years old",Existing (2+ years),false,
+"Change of Ownership",Change of ownership,false,Existing business bought by new owners
+Unanswered,Unknown,,

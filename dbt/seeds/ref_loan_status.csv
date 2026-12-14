@@ -1,0 +1,9 @@
+raw_status,status_code,status_label,outcome_group,is_disbursed,is_resolved,note
+PIF,PIF,Paid in full,paid_in_full,true,true,
+P I F,PIF,Paid in full,paid_in_full,true,true,Spelled with spaces in the 7(a) files
+CHGOFF,CHGOFF,Charged off,charged_off,true,true,
+CANCLD,CANCLD,Cancelled,cancelled,false,false,Approved but cancelled before funding
+COMMIT,UNDISB,Undisbursed,undisbursed,false,false,7(a) code for approved but not yet disbursed
+NOT FUNDED,UNDISB,Undisbursed,undisbursed,false,false,504 code for approved but not yet disbursed
+EXEMPT,EXEMPT,Active (status withheld),active,true,false,Disbursed and still open; status withheld under FOIA Exemption 4
+CLOSED,CLOSED,Closed (other),closed_other,true,true,Legacy 504 code; closed for a reason other than PIF/charge-off/cancel. No longer used
