@@ -1,5 +1,7 @@
 # SBA Loan Database
 
+![The SBA loans that never got paid back](outputs/figures/headline_card.png)
+
 SBA publishes a record for every 7(a) and 504 loan it has guaranteed since 1991, about 2.2 million of them. I loaded all of it into a DuckDB database with dbt, in two layers: a normalized model and a star schema. This was my MIS 531 (Enterprise Data Management) project, and it also feeds my SBA default model.
 
 ## 1. The question
