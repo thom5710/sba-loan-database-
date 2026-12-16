@@ -16,12 +16,12 @@ The SBA data comes as six wide CSV files. They have no loan ID, and the status c
 | Size | 6 CSVs, about 1 GB. 2,207,426 rows, or 2,202,451 loans after removing duplicates |
 | Also used | Census 2020 county list (for FIPS codes) and the Census NAICS 2022 code list |
 
-I left lender data out on purpose. The pull script streams each CSV into memory and drops every lender field before it writes anything to disk. That includes bank names, addresses, FDIC and NCUA numbers, the 504 CDC and third-party lender fields, and `LocationID`, which SBA's data dictionary says is its lender ID. Borrower names and street addresses are dropped too. If SBA ever adds a column the script doesn't recognize, the script stops, and a dbt test fails if anything that looks like a lender column ends up in the database. My question is about the program and the businesses it serves, not about which banks made the loans.
+The pull script streams each CSV through memory and keeps the loan, business and program fields. Lender fields (including `LocationID`, which SBA's data dictionary describes as a lender ID) and borrower names and street addresses are dropped before anything is written to disk. If SBA adds a column the script doesn't recognize, the script stops.
 
 ## 3. Approach
 
 ```
-scripts/pull_sba_foia.py -> parquet files (no lender fields)
+scripts/pull_sba_foia.py -> parquet files
 dbt staging              -> types, cleanup, status codes, duplicates
 operational layer (3NF)  -> loan, loan_outcome, program, business_profile, location, naics, county
 star schema              -> fct_loan with date, geography, industry, business, program and status dimensions
@@ -35,7 +35,7 @@ The design decisions I'd point to:
 - I mapped status codes in a seed file. `P I F` and `PIF` mean the same thing, and so do `COMMIT` and `NOT FUNDED`. `EXEMPT` means the loan is still open and SBA has withheld its status under FOIA Exemption 4. Since 60% of 504 loans approved since FY2010 are EXEMPT, I treat them as open loans, not missing data.
 - I matched counties by name instead of by ZIP. SBA already gives the project county and state, so I cleaned the names and joined them to Census FIPS codes. That also meant adding Connecticut's 2022 planning regions, which SBA uses for recent loans. 99.93% of loans matched.
 - The star schema starts at FY2000. Before that, most loans have no industry code. Older loans are still in the operational layer.
-- There are 83 dbt tests. They check keys, relationships, accepted values and row counts against the pull manifest, plus the no-lender-columns rule.
+- There are 83 dbt tests. They check keys, relationships, accepted values and row counts against the pull manifest.
 
 The ERDs are in [docs/erd_operational.png](docs/erd_operational.png) and [docs/erd_star.png](docs/erd_star.png), and column definitions are in [docs/data_dictionary.md](docs/data_dictionary.md).
 
@@ -56,8 +56,8 @@ These come from the [showcase queries](analysis/results.md). By charge-off rate 
 You need Python 3.10 or newer and about 2 GB of free disk space.
 
 ```bash
-git clone https://github.com/thom5710/sba-loan-database.git
-cd sba-loan-database
+git clone https://github.com/thom5710/sba-loan-database-.git
+cd sba-loan-database-
 make setup     # virtual environment and requirements
 make pull      # about 4 minutes: SBA files and Census reference files
 make build     # about 1 minute: builds and tests every model

@@ -50,8 +50,8 @@ Source field names in parentheses. Every field is from the SBA 7(a) & 504 FOIA f
 - **dim_industry**: NAICS 6-digit with subsector (3-digit) and sector (2-digit) titles.
 - **dim_business**: business type, business stage (startup, new, existing, change of ownership), franchise flag.
 - **dim_program**, **dim_loan_status**.
-- **mart_loan_model_base**: disbursed loans FY2000+, approval-time fields only, plus `label_charged_off` (true / false / null while open), `is_resolved` and `months_observed`. Post-approval fields are left out on purpose, and so is term_months (see op_loan).
+- **mart_loan_model_base**: disbursed loans FY2000+, approval-time fields only, plus `label_charged_off` (true / false / null while open), `is_resolved` and `months_observed`. Post-approval fields are left out, and so is term_months (see op_loan).
 
-## Dropped at pull time (never stored)
+## Dropped at pull time
 
 LocationID (SBA lender ID), BankName, BankFDICNumber, BankNCUANumber, BankStreet, BankCity, BankState, BankZip, CDC_Name, CDC_Street, CDC_City, CDC_State, CDC_Zip, ThirdPartyLender_Name, ThirdPartyLender_City, ThirdPartyLender_State, BorrName, BorrStreet.

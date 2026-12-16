@@ -256,7 +256,6 @@ order by p.program, f.approval_fy;
 
 ```sql
 -- Charge-off rate by Census region and approval era (7(a), resolved).
--- A program view by region, not a ranking of places to lend.
 select
     g.census_region,
     case when f.approval_fy between 2000 and 2004 then 'FY2000-04'
